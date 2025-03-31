@@ -25,7 +25,7 @@ struct TGAColor {
     std::uint8_t bytespp = {0};
 
     TGAColor() = default;
-    TGAColor(const std::uint8_t R, const std::uint8_t G, const std::uint8_t B, const std::uint8_t A=255) : bgra{B,G,R,A}, bytespp(4) { }
+    constexpr TGAColor(const std::uint8_t R, const std::uint8_t G, const std::uint8_t B, const std::uint8_t A=255) : bgra{B,G,R,A}, bytespp(4) { }
     TGAColor(const std::uint8_t *p, const std::uint8_t bpp) : bytespp(bpp) {
         for (int i=bpp; i--; bgra[i] = p[i]);
     }

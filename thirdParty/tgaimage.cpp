@@ -209,6 +209,7 @@ TGAColor TGAImage::get(const int x, const int y) const {
 }
 
 void TGAImage::set(int x, int y, const TGAColor &c) {
+//    std::cout << "设置颜色：pixel (" << x << "," << y << ")"<<std::endl;
     if (!data.size() || x<0 || y<0 || x>=w || y>=h) return;
     memcpy(data.data()+(x+y*w)*bpp, c.bgra, bpp);
 }
